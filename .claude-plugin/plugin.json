@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "cachly-brain",
+  "displayName": "cachly",
+  "version": "0.14.42",
+  "description": "Explain it once. Every AI knows it. Shared team memory between your code, Jira/Confluence, Obsidian and every AI coding agent, plus AI-to-AI inbox and post-quantum .env secret sharing. EU-hosted.",
+  "author": {
+    "name": "cachly",
+    "url": "https://cachly.dev"
+  },
+  "homepage": "https://cachly.dev/docs/mcp",
+  "repository": "https://github.com/cachly-dev/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "brain",
+    "recall",
+    "context",
+    "lessons",
+    "knowledge-graph",
+    "agent-inbox",
+    "post-quantum",
+    "jira",
+    "confluence",
+    "obsidian"
+  ],
+  "userConfig": {
+    "instance_id": {
+      "type": "string",
+      "title": "Brain instance ID",
+      "description": "Optional. Leave it empty and cachly sets itself up on first use: it opens the browser once to sign in (GitHub, Google or e-mail), and a new account starts on the Free plan. Set this only to point at an existing brain — the UUID is in your dashboard at https://cachly.dev.",
+      "required": false,
+      "sensitive": false
+    },
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Optional. Leave it empty unless you already have a key (starts with cky_). Without one, cachly opens the browser once on first use to sign in and stores your key in ~/.cachly/credentials.json.",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "cachly": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/hooks/cachly-server-start.mjs"
+      ],
+      "env": {
+        "CACHLY_BRAIN_INSTANCE_ID": "${user_config.instance_id}",
+        "CACHLY_JWT": "${user_config.api_key}",
+        "CACHLY_QUELLE": "claude-code-plugin"
+      }
+    }
+  }
+}
